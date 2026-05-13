@@ -1,104 +1,95 @@
-import { SVGProps } from "react";
+import { HTMLAttributes, useEffect, useRef } from "react";
 
-export interface AndroidProps extends SVGProps<SVGSVGElement> {
-  width?: number;
-  height?: number;
-  src?: string;
+export interface AndroidProps extends HTMLAttributes<HTMLDivElement> {
+  src?: string; // Image src
   videoSrc?: string;
+  youtubeSrc?: string;
+}
+
+function getYoutubeEmbedUrl(url: string) {
+  if (!url) return '';
+  let videoId = '';
+  if (url.includes('youtu.be/')) {
+    videoId = url.split('youtu.be/')[1].split('?')[0];
+  } else if (url.includes('youtube.com/watch')) {
+    const urlParams = new URLSearchParams(new URL(url).search);
+    videoId = urlParams.get('v') || '';
+  } else if (url.includes('youtube.com/embed/')) {
+    return url; 
+  }
+  return videoId ? `https://www.youtube.com/embed/${videoId}?mute=1&controls=1&rel=0` : url;
 }
 
 export default function Android({
-  width = 433,
-  height = 882,
   src,
   videoSrc,
+  youtubeSrc,
+  className = "",
   ...props
 }: AndroidProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (!videoRef.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          videoRef.current?.play().catch(() => {});
+        } else {
+          videoRef.current?.pause();
+        }
+      },
+      { threshold: 0.5 }
+    );
+    observer.observe(videoRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  const parsedYoutubeSrc = getYoutubeEmbedUrl(youtubeSrc || "");
+
   return (
-    <svg
-      width={width}
-      height={height}
-      viewBox={`0 0 ${width} ${height}`}
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
+    <div
+      className={`relative aspect-[280/580] bg-[#E5E5E5] dark:bg-[#404040] rounded-[2.5rem] p-3 shadow-2xl border border-zinc-300 dark:border-zinc-700 flex-shrink-0 ${className}`}
       {...props}
     >
-      <path
-        d="M376 153H378C379.105 153 380 153.895 380 155V249C380 250.105 379.105 251 378 251H376V153Z"
-        className="fill-[#E5E5E5] dark:fill-[#404040]"
-      />
-      <path
-        d="M376 301H378C379.105 301 380 301.895 380 303V351C380 352.105 379.105 353 378 353H376V301Z"
-        className="fill-[#E5E5E5] dark:fill-[#404040]"
-      />
-      <path
-        d="M0 42C0 18.8041 18.804 0 42 0H336C359.196 0 378 18.804 378 42V788C378 811.196 359.196 830 336 830H42C18.804 830 0 811.196 0 788V42Z"
-        className="fill-[#E5E5E5] dark:fill-[#404040]"
-      />
-      <path
-        d="M2 43C2 22.0132 19.0132 5 40 5H338C358.987 5 376 22.0132 376 43V787C376 807.987 358.987 825 338 825H40C19.0132 825 2 807.987 2 787V43Z"
-        className="fill-white dark:fill-[#262626]"
-      />
+      {/* Notch */}
+      <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[35%] h-5 bg-[#E5E5E5] dark:bg-[#404040] rounded-b-2xl z-10 flex justify-center items-center">
+        <div className="w-12 h-1.5 bg-zinc-300 dark:bg-[#262626] rounded-full mt-1"></div>
+      </div>
 
-      <g clipPath="url(#clip0_514_20855)">
-        <path
-          d="M9.25 48C9.25 29.3604 24.3604 14.25 43 14.25H335C353.64 14.25 368.75 29.3604 368.75 48V780C368.75 798.64 353.64 813.75 335 813.75H43C24.3604 813.75 9.25 798.64 9.25 780V48Z"
-          className="fill-[#E5E5E5] stroke-[#E5E5E5] stroke-[0.5] dark:fill-[#404040] dark:stroke-[#404040]"
-        />
-      </g>
-      <circle
-        cx="189"
-        cy="28"
-        r="9"
-        className="fill-white dark:fill-[#262626]"
-      />
-      <circle
-        cx="189"
-        cy="28"
-        r="4"
-        className="fill-[#E5E5E5] dark:fill-[#404040]"
-      />
-      {src && (
-        <image
-          href={src}
-          x="9"
-          y="14"
-          width="360"
-          height="800"
-          preserveAspectRatio="xMidYMid meet"
-          clipPath="url(#clip0_514_20855)"
-        />
-      
-      )}
-      {videoSrc && (
-        <foreignObject
-          width="380"
-          height="820"
-          clipPath="url(#clip0_514_20855)"
-          preserveAspectRatio="xMidYMid slice"
-        >
+      {/* Screen Area */}
+      <div className="relative w-full h-full bg-black rounded-[1.8rem] overflow-hidden">
+        {parsedYoutubeSrc ? (
+          <iframe
+            src={parsedYoutubeSrc}
+            className="absolute top-0 left-0 w-full h-full object-cover"
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            title="Video Player"
+          ></iframe>
+        ) : videoSrc ? (
           <video
-            className="size-full object-cover"
+            ref={videoRef}
+            className="absolute top-0 left-0 w-full h-full object-cover"
             src={videoSrc}
-            autoPlay
             loop
             muted
             playsInline
           />
-        </foreignObject>
-      )}
-      <defs>
-        <clipPath id="clip0_514_20855">
-          <rect
-            width="360"
-            height="800"
-            rx="33"
-            ry="25"
-            className="fill-white dark:fill-[#262626]"
-            transform="translate(9 14)"
+        ) : src ? (
+          <img
+            src={src}
+            className="absolute top-0 left-0 w-full h-full object-cover"
+            alt="Mobile Content"
           />
-        </clipPath>
-      </defs>
-    </svg>
+        ) : (
+          <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center text-zinc-500">
+            No Content
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
+

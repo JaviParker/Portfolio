@@ -14,4 +14,18 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  build: {
+    cssMinify: 'lightningcss',
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom'],
+          framer: ['framer-motion', 'motion/react'],
+          spring: ['@react-spring/web'],
+          cobe: ['cobe']
+        }
+      }
+    }
+  }
 })
+

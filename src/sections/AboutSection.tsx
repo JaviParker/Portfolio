@@ -64,7 +64,7 @@ const AboutSection: React.FC = ({}) => {
               </div>
               <p className="text-sm">
                 I'm a Software engineer with a passion for create solutions. I
-                have experience in web and mobile development. From gathering
+                have experience in web and mobile development, AI Agents & Automation. From gathering
                 requirements to deployment & maintenance, I craft scalable and
                 efficient solutions.
               </p>
@@ -164,9 +164,9 @@ const AboutSection: React.FC = ({}) => {
                 className="text-2xl font-bold mb-4"
               />
               <TiltedCard
-                imageSrc="/assets/dif.png"
-                altText="at DIF estatal Durango"
-                captionText="at DIF estatal Durango"
+                imageSrc="/assets/jec.png"
+                altText="at JEC Instrumentación del Norte"
+                captionText="at JEC Instrumentación del Norte"
                 containerHeight="200px"
                 containerWidth="100%"
                 imageHeight="200px"
@@ -177,7 +177,7 @@ const AboutSection: React.FC = ({}) => {
                 showTooltip={true}
                 displayOverlayContent={true}
                 overlayContent={
-                  <p className="tilted-card-caption">Cars administration</p>
+                  <p className="tilted-card-caption">JINSA Industrial Automation</p>
                 }
                 onClick={() =>
                   document.getElementById("dif")?.scrollIntoView({

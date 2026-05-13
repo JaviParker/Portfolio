@@ -11,8 +11,10 @@ interface ProjectDetailedProps {
   description: string;
   features: string[];
   skills: string[];
-  videoUrl: string;
+  videoUrl?: string;
+  youtubeUrl?: string;
   androidVideoSrc?: string;
+  androidYoutubeUrl?: string;
   androidImageSrc?: string;
   repoUrl: string;
   id: string;
@@ -49,38 +51,38 @@ export default function ProjectDetailed({
   features,
   skills,
   videoUrl,
+  youtubeUrl,
   androidVideoSrc,
+  androidYoutubeUrl,
   androidImageSrc,
   repoUrl,
   id,
-}: //   technologies,
-ProjectDetailedProps) {
+}: ProjectDetailedProps) {
   return (
-    <section id={id} className="mt-5 md:px-8 md:py-10 w-full max-w-[1450px]">
-      <div className="flex flex-col lg:flex-row w-full gap-5">
+    <section id={id} className="w-full max-w-[1450px] scroll-mt-20">
+      <div className="flex flex-col lg:flex-row w-full gap-6">
         {/* IZQUIERDA: cards informativas */}
-        <div className="flex flex-col gap-5 md:basis-1/4">
+        <div className="flex flex-col gap-4 lg:w-1/3 xl:w-1/4 shrink-0">
           {/* PROYECTO */}
-          <SpotlightCard spotlightColor="rgba(0, 229, 255, 0.2)">
-            <ShinyText text={name} className="text-xl font-bold mb-3" />
-            <p className="text-sm">{description}</p>
+          <SpotlightCard spotlightColor="rgba(0, 229, 255, 0.15)">
+            <ShinyText text={name} className="text-lg md:text-xl font-bold mb-2" />
+            <p className="text-xs md:text-sm text-zinc-300">{description}</p>
           </SpotlightCard>
 
           {/* FEATURES */}
-          <SpotlightCard spotlightColor="rgba(255, 215, 0, 0.2)">
-            <ShinyText text="Features" className="text-xl font-bold mb-3" />
-            <ol className="text-sm">
+          <SpotlightCard spotlightColor="rgba(255, 215, 0, 0.15)">
+            <ShinyText text="Features" className="text-lg font-bold mb-2" />
+            <ul className="text-xs md:text-sm text-zinc-300 space-y-1">
               {features.map((feature, index) => (
-                <li key={index}>- {feature}</li>
+                <li key={index}>• {feature}</li>
               ))}
-            </ol>
+            </ul>
           </SpotlightCard>
 
           {/* TECNOLOGIAS */}
-          <SpotlightCard spotlightColor="rgba(64, 255, 170, 0.2)">
-            <ShinyText text="Tecnologies" className="text-xl font-bold mb-3" />
-            {/* Tecnologías utilizadas */}
-            <div className="mt-4 flex flex-wrap gap-2">
+          <SpotlightCard spotlightColor="rgba(64, 255, 170, 0.15)">
+            <ShinyText text="Technologies" className="text-lg font-bold mb-2" />
+            <div className="flex flex-wrap gap-2">
               {skills.map((tech) => (
                 <Skill
                   key={tech}
@@ -91,35 +93,36 @@ ProjectDetailedProps) {
             </div>
           </SpotlightCard>
 
-          {/* BOTÓN FUERA DE SpotlightCard */}
-          <div className="mt-2">
+          {/* BOTÓN */}
+          <div className="mt-auto pt-2">
             <Button
-              className="w-full"
+              className="w-full shadow-lg hover:scale-[1.02] transition-transform"
               label="Ver repositorio"
               onClick={() => window.open(repoUrl, "_blank")}
             />
           </div>
         </div>
 
-        {/* CENTRO: Preview (Safari + Android), luego Features y Tech */}
-        <div className="flex flex-col gap-5 md:basis-3/4 h-full w-100 left-0 mx-auto md:w-full">
-          {/* PREVIEW CARD CON SAFARI + ANDROID */}
-          {/* <ShinyText text="Preview" className="text-xl font-bold mb-3" /> */}
-          <div className="flex flex-col lg:flex-row gap-4 mt-15">
-            <div className="w-full lg:w-4/4">
-              <Safari videoSrc={videoUrl} className="w-100 h-60 md:w-200 md:h-100" />
-            </div>
-            <div className="w-80 md:w-50 left-0 ml-15 h-[390px] flex justify-center items-center mt-60 md:mt-5 mb-90 md:mb-0">
-              {androidImageSrc ? (
-                <Android src={androidImageSrc} />
-              ) : (
-                androidVideoSrc && <Android videoSrc={androidVideoSrc} />
-              )}
-            </div>
+        {/* DERECHA: Preview (Safari + Android) */}
+        <div className="flex flex-col xl:flex-row gap-6 lg:w-2/3 xl:w-3/4 items-center xl:items-stretch justify-center relative bg-black/20 p-6 rounded-3xl border border-white/10 lg:self-center">
+          
+          <div className="w-full xl:w-[65%] flex-shrink-0 z-10 flex flex-col justify-center">
+            {(videoUrl || youtubeUrl) && (
+              <Safari videoSrc={videoUrl} youtubeSrc={youtubeUrl} className="w-full" />
+            )}
           </div>
+          
+          <div className="w-full xl:w-[35%] flex justify-center items-center mt-4 xl:mt-0 z-20 xl:-ml-12">
+            {androidImageSrc ? (
+              <Android src={androidImageSrc} className="w-[50%] md:w-[40%] xl:w-auto xl:h-full drop-shadow-2xl" />
+            ) : (androidVideoSrc || androidYoutubeUrl) ? (
+              <Android videoSrc={androidVideoSrc} youtubeSrc={androidYoutubeUrl} className="w-[50%] md:w-[40%] xl:w-auto xl:h-full drop-shadow-2xl" />
+            ) : null}
+          </div>
+          
         </div>
       </div>
-      {/* <hr className="border-t border-white my-8 mt-50" /> */}
     </section>
   );
 }
+

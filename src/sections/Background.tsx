@@ -1,10 +1,20 @@
-import Ribbons from "../Animations/Ribbons/Ribbons";
 import Particles from "../Backgrounds/Particles/Particles";
 
 const Background: React.FC = ({}) => {
   return (
     <>
+      {/* Fixed background image */}
       <div className="fixed top-0 left-0 w-full h-screen z-0 pointer-events-none">
+        <img
+          src="/assets/background.png"
+          alt=""
+          className="w-full h-full object-cover"
+          loading="eager"
+        />
+      </div>
+
+      {/* Particles overlay */}
+      <div className="fixed top-0 left-0 w-full h-screen z-[1] pointer-events-none">
         <Particles
           particleColors={["#ffffff", "#ffffff"]}
           particleCount={180}
@@ -16,18 +26,9 @@ const Background: React.FC = ({}) => {
           disableRotation={false}
         />
       </div>
-      <div className="absolute top-0 left-0 w-full h-screen z-6 ">
-        <Ribbons
-          baseThickness={6}
-          colors={["#ffffff"]}
-          speedMultiplier={0.5}
-          maxAge={280}
-          enableFade={true}
-          enableShaderEffect={true}
-        />
-      </div>
     </>
   );
 };
 
 export default Background;
+

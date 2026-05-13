@@ -13,6 +13,7 @@ const SkillsGroup: React.FC<SkillsGroupProps> = ({ }) => {
         label="JavaScript"
         icon="devicon-javascript-plain colored"
         />
+        <Skill label="AI Agents" icon="devicon-kdeneon-plain" />
         <Skill
         label="TypeScript"
         icon="devicon-typescript-plain colored"
@@ -31,7 +32,6 @@ const SkillsGroup: React.FC<SkillsGroupProps> = ({ }) => {
         />
         <Skill label="Postman" icon="devicon-postman-plain colored" />
         <Skill label="Git" icon="devicon-git-plain colored" />
-        <Skill label="GitHub" icon="devicon-github-original" />
         <Skill
         label="React native"
         icon="devicon-react-original colored"

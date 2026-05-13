@@ -19,6 +19,32 @@ function Navbar({
   const handleMobileMenuToggle = () => setMobileMenuOpen(!isMobileMenuOpen);
   const { openDialog } = useContactDialog();
 
+  // Scroll a la sección dejándola perfectamente centrada bajo el header
+  const scrollToSection = (sectionId: string) => {
+    const el = document.getElementById(sectionId);
+    if (!el) return;
+    // The scrollable container is <main>, not the window
+    const scrollContainer = el.closest('main') || document.querySelector('main');
+    if (!scrollContainer) return;
+    const navbarHeight = 80;
+    const containerRect = scrollContainer.getBoundingClientRect();
+    const elRect = el.getBoundingClientRect();
+    // Position relative to the scroll container's current scroll
+    const elTopRelative = elRect.top - containerRect.top + scrollContainer.scrollTop;
+    const sectionHeight = elRect.height;
+    const viewportHeight = containerRect.height;
+    const usableHeight = viewportHeight - navbarHeight;
+    // If section fits in viewport, center it; otherwise align to top below navbar
+    const offset = sectionHeight < usableHeight
+      ? (usableHeight - sectionHeight) / 2
+      : 0;
+    scrollContainer.scrollTo({
+      top: Math.max(0, elTopRelative - navbarHeight - offset),
+      behavior: "smooth",
+    });
+  };
+
+
   return (
     // Contenedor principal del Navbar
     <div
@@ -54,12 +80,7 @@ function Navbar({
             className="flex space-x-2 rounded-xl select-none h-10"
             options={sectionIds}
             selected={activeSection}
-            onChange={(section) => {
-              document.getElementById(section)?.scrollIntoView({
-                behavior: "smooth",
-                block: "start",
-              });
-            }}
+            onChange={(section) => scrollToSection(section)}
           />
         </div>
 
@@ -87,10 +108,7 @@ function Navbar({
                 key={section}
                 className="py-2 cursor-pointer text-white text-lg hover:text-duo transition-colors"
                 onClick={() => {
-                  document.getElementById(section)?.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start",
-                  });
+                  scrollToSection(section);
                   setMobileMenuOpen(false);
                 }}
               >
