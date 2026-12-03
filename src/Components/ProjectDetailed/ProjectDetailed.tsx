@@ -17,6 +17,7 @@ interface ProjectDetailedProps {
   androidYoutubeUrl?: string;
   androidImageSrc?: string;
   repoUrl: string;
+  linkLabel?: string;
   id: string;
 }
 
@@ -40,7 +41,15 @@ const iconMap: Record<string, string> = {
   Ionic: "devicon-ionic-original colored",
   Quasar: "devicon-quasar-plain colored",
   Firebase: "devicon-firebase-plain colored",
-  SonarCube: "devicon-sonarqube-plain colored",
+  SonarQube: "devicon-sonarqube-plain colored",
+  Docker: "devicon-docker-plain colored",
+  PostgreSQL: "devicon-postgresql-plain colored",
+  "Supabase (pgvector)": "devicon-supabase-plain colored",
+  Shopify: "devicon-shopify-plain colored",
+  GraphQL: "devicon-graphql-plain colored",
+  Bootstrap: "devicon-bootstrap-plain colored",
+  "Bootstrap CSS": "devicon-bootstrap-plain colored",
+  Jest: "devicon-jest-plain colored",
   Figma: "devicon-figma-plain colored",
   AWS: "devicon-amazonwebservices-plain-wordmark colored",
 };
@@ -56,6 +65,7 @@ export default function ProjectDetailed({
   androidYoutubeUrl,
   androidImageSrc,
   repoUrl,
+  linkLabel = "View repository",
   id,
 }: ProjectDetailedProps) {
   return (
@@ -97,7 +107,7 @@ export default function ProjectDetailed({
           <div className="mt-auto pt-2">
             <Button
               className="w-full shadow-lg hover:scale-[1.02] transition-transform"
-              label="Ver repositorio"
+              label={linkLabel}
               onClick={() => window.open(repoUrl, "_blank")}
             />
           </div>

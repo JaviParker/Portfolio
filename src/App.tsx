@@ -7,6 +7,7 @@ import WorkSection from "./sections/WorkSection";
 // Lazy load below-the-fold components
 const ProjectsSection = lazy(() => import("./sections/ProjectsSection"));
 const AboutSection = lazy(() => import("./sections/AboutSection"));
+const ExperienceSection = lazy(() => import("./sections/ExperienceSection"));
 const ContactSection = lazy(() => import("./sections/ContactSection"));
 const Background = lazy(() => import("./sections/Background"));
 
@@ -74,7 +75,7 @@ function App() {
 
 
 
-  const sectionIds = ["work", "about", "projects", "contact"];
+  const sectionIds = ["work", "about", "experience", "projects", "contact"];
   const activeSection = useSectionObserver(sectionIds);
 
   useEffect(() => {
@@ -108,6 +109,7 @@ function App() {
         <Suspense fallback={null}>
           <Background/>
           <AboutSection />
+          <ExperienceSection />
           <ProjectsSection />
           <ContactSection/>
         </Suspense>

@@ -57,9 +57,9 @@ function Navbar({
       <div className="relative flex items-center justify-between h-[70px] px-5">
         {/* Izquierda: Título y RotatingText */}
         <div className="flex items-center">
-          <strong className="text-white text-lg md:text-xl mr-1">Creative</strong>
+          <strong className="text-white text-lg md:text-xl mr-1">Building</strong>
           <RotatingText
-             texts={["thinker", "designer", "developer", "problem solver", "engineer", "innovator", "learner"]}
+             texts={["AI agents", "automations", "RAG systems", "integrations", "web apps"]}
              // Clases responsivas para el padding y tamaño de texto
              mainClassName="px-2 md:px-3 py-1 md:py-2 bg-duo text-white rounded-lg text-lg md:text-xl flex justify-center items-center"
              staggerFrom="last"

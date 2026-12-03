@@ -63,10 +63,13 @@ const AboutSection: React.FC = ({}) => {
                 </span>
               </div>
               <p className="text-sm">
-                I'm a Software engineer with a passion for create solutions. I
-                have experience in web and mobile development, AI Agents & Automation. From gathering
-                requirements to deployment & maintenance, I craft scalable and
-                efficient solutions.
+                Software engineer (B.S., 2025) with 2+ years of experience, most of it
+                taking AI and automation to production. At JINSA I build Claude and
+                OpenAI agents that answer customers, quote and follow up on sales:
+                they handle 25–30+ new leads a day and reply in minutes where a rep
+                took 10–20 (approx.). I connect them to ERP, CRM and WhatsApp with
+                n8n and Python, give them context with MCP and improve them with
+                evals. Before that, I built APIs and a multi-tenant logistics SaaS on AWS.
               </p>
 
               {/* <Button label="Learn more" onClick={() => console.log('Button clicked')} />   */}
@@ -113,7 +116,7 @@ const AboutSection: React.FC = ({}) => {
                 </svg>
 
                 <ShinyText text="Education" className="text-2xl font-bold" />
-                <h5 className="text-sm mb-3">Software engineering</h5>
+                <h5 className="text-sm mb-3">Software Engineering (B.S.) · 2020 – 2025</h5>
                 <p className="text-sm">
                   A bachelor's degree in software engineering at the Universidad
                   Politécnica de Durango.
@@ -144,10 +147,10 @@ const AboutSection: React.FC = ({}) => {
                   className="text-2xl font-bold mb-5"
                 />
                 <div className="flex flex-wrap gap-2 mb-5">
-                  <Skill label="English B2" icon="" />
+                  <Skill label="English B2 (EF SET 59)" icon="" />
                   <Skill label="SOLID" icon="" />
-                  <Skill label="Teamwork" icon="" />
-                  <Skill label="Agile Metodologies" icon="" />
+                  <Skill label="Process discovery" icon="" />
+                  <Skill label="Agile Methodologies" icon="" />
                 </div>
 
                 {/* <Button label="Learn more" onClick={() => console.log('Button clicked')} />   */}
@@ -177,10 +180,10 @@ const AboutSection: React.FC = ({}) => {
                 showTooltip={true}
                 displayOverlayContent={true}
                 overlayContent={
-                  <p className="tilted-card-caption">JINSA Industrial Automation</p>
+                  <p className="tilted-card-caption">AI sales agents · JINSA</p>
                 }
                 onClick={() =>
-                  document.getElementById("dif")?.scrollIntoView({
+                  document.getElementById("jinsa")?.scrollIntoView({
                     behavior: "smooth",
                     block: "start",
                   })
@@ -201,7 +204,7 @@ const AboutSection: React.FC = ({}) => {
                 showTooltip={true}
                 displayOverlayContent={true}
                 overlayContent={
-                  <p className="tilted-card-caption">Distrubution system</p>
+                  <p className="tilted-card-caption">Logistics SaaS · Paez</p>
                 }
                 onClick={() =>
                   document.getElementById("paez")?.scrollIntoView({

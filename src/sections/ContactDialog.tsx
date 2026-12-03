@@ -60,8 +60,11 @@ export function ContactDialog() {
               <a href="https://github.com/JaviParker" target="_blank" title="GitHub">
                 <Github size={20} />
               </a>
-              <a href="https://drive.google.com/file/d/1w1Qud6aGt6k9qxy-5QjWvIG5UzhEX3C4/view?usp=sharing" target="_blank" title="Curriculum Vitae">
-                <FileTextIcon size={20} />
+              <a href="/cv/Javier-Martinez-CV-EN.pdf" target="_blank" rel="noopener" title="Resume (English)" className="flex items-center gap-1 text-sm">
+                <FileTextIcon size={20} /> CV EN
+              </a>
+              <a href="/cv/Javier-Martinez-CV-ES.pdf" target="_blank" rel="noopener" title="CV en español" className="flex items-center gap-1 text-sm">
+                <FileTextIcon size={20} /> CV ES
               </a>
               {/* <a href="https://tuweb.com" target="_blank">
                 <Globe size={20} />

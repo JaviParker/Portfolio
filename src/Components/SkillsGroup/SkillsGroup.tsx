@@ -1,58 +1,38 @@
 import React from 'react';
 import Skill from '../Skill/Skill';
 
-interface SkillsGroupProps {
+// Ordered by what matters for AI & automation roles first.
+const skills: { label: string; icon: string }[] = [
+  { label: "AI Agents", icon: "devicon-kdeneon-plain" },
+  { label: "Claude", icon: "" },
+  { label: "OpenAI", icon: "" },
+  { label: "RAG", icon: "" },
+  { label: "MCP", icon: "" },
+  { label: "Evals", icon: "" },
+  { label: "n8n", icon: "" },
+  { label: "Python", icon: "devicon-python-plain colored" },
+  { label: "TypeScript", icon: "devicon-typescript-plain colored" },
+  { label: "JavaScript", icon: "devicon-javascript-plain colored" },
+  { label: "NodeJS", icon: "devicon-nodejs-plain colored" },
+  { label: "Supabase", icon: "devicon-supabase-plain colored" },
+  { label: "PostgreSQL", icon: "devicon-postgresql-plain colored" },
+  { label: "MySQL", icon: "devicon-mysql-original colored" },
+  { label: "Docker", icon: "devicon-docker-plain colored" },
+  { label: "AWS", icon: "devicon-amazonwebservices-plain-wordmark colored" },
+  { label: "React", icon: "devicon-react-original colored" },
+  { label: "Vue", icon: "devicon-vuejs-plain colored" },
+  { label: "Laravel", icon: "devicon-laravel-original colored" },
+  { label: "Shopify", icon: "devicon-shopify-plain colored" },
+  { label: "GraphQL", icon: "devicon-graphql-plain colored" },
+  { label: "Git", icon: "devicon-git-plain colored" },
+];
 
-}
-
-const SkillsGroup: React.FC<SkillsGroupProps> = ({ }) => {
-   return (
-    <div className="flex flex-wrap gap-4">
-        <Skill label="React" icon="devicon-react-original colored" />
-        <Skill
-        label="JavaScript"
-        icon="devicon-javascript-plain colored"
-        />
-        <Skill label="AI Agents" icon="devicon-kdeneon-plain" />
-        <Skill
-        label="TypeScript"
-        icon="devicon-typescript-plain colored"
-        />
-        <Skill label="NextJs" icon="devicon-nextjs-plain" />
-        <Skill
-        label="Tailwind CSS"
-        icon="devicon-tailwindcss-original colored"
-        />
-        <Skill label="MySQL" icon="devicon-mysql-original colored" />
-        <Skill label="NodeJS" icon="devicon-nodejs-plain colored" />
-        <Skill label="Python" icon="devicon-python-plain colored" />
-        <Skill
-        label="Laravel"
-        icon="devicon-laravel-original colored"
-        />
-        <Skill label="Postman" icon="devicon-postman-plain colored" />
-        <Skill label="Git" icon="devicon-git-plain colored" />
-        <Skill
-        label="React native"
-        icon="devicon-react-original colored"
-        />
-        <Skill label="Vue" icon="devicon-vuejs-plain colored" />
-        <Skill label="Php" icon="devicon-php-plain colored" />
-        <Skill label="Ionic" icon="devicon-ionic-original colored" />
-        <Skill label="Quasar" icon="devicon-quasar-plain colored" />
-        <Skill
-        label="Firebase"
-        icon="devicon-firebase-plain colored"
-        />
-        <Skill
-        label="SonarCube"
-        icon="devicon-sonarqube-plain colored"
-        />
-        <Skill label="Figma" icon="devicon-figma-plain colored" />
-        <Skill label="Shopify" icon="devicon-sanity-plain" />
-        <Skill label="GraphQL" icon="devicon-graphql-plain-wordmark colored" />
-    </div>
-   );
-};
+const SkillsGroup: React.FC = () => (
+  <div className="flex flex-wrap gap-4">
+    {skills.map((s) => (
+      <Skill key={s.label} label={s.label} icon={s.icon} />
+    ))}
+  </div>
+);
 
 export default SkillsGroup;

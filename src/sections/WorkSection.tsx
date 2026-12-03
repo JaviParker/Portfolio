@@ -42,7 +42,7 @@ const WorkSection: React.FC = () => {
         {/* Contenedor para el subtítulo */}
         <div className="mt-2 text-center">
             <SplitText
-                text={"Software engineer"}
+                text={"AI & Automation Engineer"}
                 // Tamaño de fuente responsivo
                 className="text-4xl md:text-5xl font-semibold"
                 delay={100}
@@ -57,9 +57,20 @@ const WorkSection: React.FC = () => {
         <div className="mt-6 text-white text-center w-100 md:w-full">
           {/* Usa 'max-w-*' para limitar el ancho en pantallas grandes y mejorar la legibilidad */}
           <p className="text-x md:text-2xl text-center max-w-3xl mx-auto">
-            From gathering requirements to deployment & maintenance, I build
-            creative, scalable and efficient solutions.
+            I build AI agents that run real business operations: they answer
+            customers, quote and follow up on 25–30+ leads a day, connected to
+            ERP, CRM and WhatsApp.
           </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3 text-sm md:text-base">
+            <a href="/cv/Javier-Martinez-CV-EN.pdf" target="_blank" rel="noopener"
+               className="rounded-lg bg-white px-4 py-2 font-semibold hover:scale-105 transition-transform" style={{ color: "#000" }}>
+              Download resume
+            </a>
+            <a href="/cv/Javier-Martinez-CV-ES.pdf" target="_blank" rel="noopener"
+               className="rounded-lg border border-white/30 px-4 py-2 font-semibold text-white hover:bg-white/10 transition">
+              CV en español
+            </a>
+          </div>
         </div>
       </AnimatedContent>
     </section>
