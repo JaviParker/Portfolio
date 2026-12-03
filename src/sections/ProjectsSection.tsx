@@ -17,10 +17,10 @@ const ProjectsSection: React.FC = () => {
 
         <ProjectDetailed
           id="jinsa"
-          name={"JINSA — AI sales agents in production"}
-          description={"Problem: at JINSA, an industrial instrumentation distributor, sales reps took 10–20 minutes to reply to a lead and hours to prepare a quote. What I built: RAG agents on Claude and OpenAI that answer customers, quote and follow up on sales over WhatsApp and the web, with MCP context from our systems (products, stock, prices), evals to keep improving them and hand-off to a person when needed; plus n8n flows that keep Microsip ERP, Kommo CRM and Shopify in sync. Result: 25–30+ new leads handled per day, replies and quotes in minutes (approx.), and 50,000+ product records normalized."}
-          features={["RAG agents for support, quoting and sales follow-up", "Function calling and structured outputs that act on ERP and CRM", "MCP context: products, stock and prices", "Evals and human hand-off", "n8n sync of Microsip, Kommo and Shopify", "Dashboards to operate the agents and track results"]}
-          skills={["Claude", "OpenAI", "RAG", "MCP", "Supabase (pgvector)", "n8n", "Python", "Shopify", "GraphQL", "Docker", "Kommo CRM", "Microsip ERP"]}
+          name={"JINSA — AI-driven operations"}
+          description={"JINSA, an industrial instrumentation distributor, ran sales, catalog and marketing by hand across many systems. I built the layer that connects and automates them: internal dashboards in Python, Vue.js and React; product sync across Shopify, TikTok Shop and Mercado Libre from Microsip ERP (stock, prices, product data); scraping and AI content pipelines for SEO, GEO and AEO; social content and Meta / Google Ads automation; and RAG agents on Claude and OpenAI that answer, quote and follow up on 25–30+ new leads a day, replying in minutes instead of 10–20 (approx.)."}
+          features={["Internal dashboards that centralize operations (Python, Vue.js, React)", "Multichannel product sync: Shopify, TikTok Shop, Mercado Libre", "Automatic stock, price and product data updates from the ERP", "Scraping + AI pipelines for SEO, GEO and AEO", "Content creation, social distribution and Meta / Google Ads automation", "RAG sales agents with MCP, evals and human hand-off"]}
+          skills={["Python", "Vue", "React", "n8n", "Claude", "OpenAI", "RAG", "MCP", "Shopify", "GraphQL", "Mercado Libre", "TikTok Shop", "Meta Ads", "Google Ads", "Supabase (pgvector)", "Docker", "Microsip ERP", "Kommo CRM"]}
           // videoUrl="/assets/Jinsa.mp4"
           youtubeUrl="https://youtu.be/2uukMW_uIQY"
           androidImageSrc="/assets/Jinsa.jpg"

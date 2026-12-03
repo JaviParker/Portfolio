@@ -4,18 +4,19 @@ import Skill from "../Components/Skill/Skill";
 
 const jobs = [
   {
-    role: "Software Engineer — AI & Automation",
+    role: "AI Engineer — Automation & Internal Platforms",
     company: "JEC Instrumentación del Norte (JINSA)",
     context: "Industrial instrumentation and spare parts distributor",
     period: "Sep 2025 – Present",
     color: "rgba(64, 255, 170, 0.18)" as const,
     bullets: [
-      "Designed and deployed RAG agents on Claude and OpenAI (Supabase/pgvector) for customer support, technical quoting and sales follow-up: 25–30+ new leads a day, replies in minutes instead of 10–20 min (approx.).",
-      "Built agents that act on business systems through function calling and structured outputs, with validation and hand-off to a person when needed.",
-      "Use MCP to give the agents context from our apps (products, stock, prices) and evals to keep improving the support and quoting agent.",
-      "Built n8n flows that sync Microsip ERP, Kommo CRM and Shopify, and normalized 50,000+ product records from dozens of sources with Python.",
+      "Internal platforms: built dashboards and admin systems in Python, Vue.js and React that centralize and automate core processes — product administration, agent operation, campaigns and performance tracking — used daily by non-technical staff.",
+      "Multichannel catalog: automated product administration and sync across Shopify, TikTok Shop and Mercado Libre from Microsip ERP — stock, prices and product data from a single source; normalized 50,000+ product records from dozens of sources.",
+      "AI sales & support agents: RAG agents on Claude and OpenAI (Supabase/pgvector) that answer customers, quote and follow up on 25–30+ new leads a day, replying in minutes instead of 10–20 min (approx.); function calling, MCP context, evals and human hand-off.",
+      "SEO, GEO & AEO: orchestrated web-scraping pipelines and AI content generation to continuously improve product pages and the site for search engines and AI answer engines.",
+      "Marketing automation: automated content creation and social media distribution, and created and optimized Meta and Google Ads campaigns with AI-assisted workflows.",
     ],
-    stack: ["Claude", "OpenAI", "RAG", "MCP", "Evals", "n8n", "Python", "Supabase", "Docker"],
+    stack: ["Python", "Vue", "React", "n8n", "Claude", "OpenAI", "RAG", "MCP", "Shopify", "Mercado Libre", "TikTok Shop", "Meta Ads", "Google Ads", "Supabase", "Docker"],
   },
   {
     role: "Software Engineer — Full-Stack",

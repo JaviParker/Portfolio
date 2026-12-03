@@ -37,6 +37,7 @@ const iconMap: Record<string, string> = {
   GitHub: "devicon-github-original",
   "React native": "devicon-react-original colored",
   Vue: "devicon-vuejs-plain colored",
+  "Google Ads": "devicon-google-plain colored",
   Php: "devicon-php-plain colored",
   Ionic: "devicon-ionic-original colored",
   Quasar: "devicon-quasar-plain colored",

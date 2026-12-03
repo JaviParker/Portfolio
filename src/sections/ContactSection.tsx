@@ -55,7 +55,7 @@ const ContactSection: React.FC = ({}) => {
       {/* Texto inferior */}
       <div className="mt-18 text-white text-sm">
         <p className="font-semibold text-lg w-full">
-          Open to full-time AI & automation roles: remote, hybrid or relocation (CDMX, Monterrey, Guadalajara).
+          Open to full-time AI engineering roles: remote, hybrid or relocation (CDMX, Monterrey, Guadalajara).
         </p>
         <p className="mt-1 text-gray-400 text-lg mb-30 md:mb-0">
           Based in Durango, Mexico · English B2 · Spanish native.

@@ -63,13 +63,14 @@ const AboutSection: React.FC = ({}) => {
                 </span>
               </div>
               <p className="text-sm">
-                Software engineer (B.S., 2025) with 2+ years of experience, most of it
-                taking AI and automation to production. At JINSA I build Claude and
-                OpenAI agents that answer customers, quote and follow up on sales:
-                they handle 25–30+ new leads a day and reply in minutes where a rep
-                took 10–20 (approx.). I connect them to ERP, CRM and WhatsApp with
-                n8n and Python, give them context with MCP and improve them with
-                evals. Before that, I built APIs and a multi-tenant logistics SaaS on AWS.
+                AI engineer with a software engineering foundation (B.S., 2025) and 2+
+                years of experience. At JINSA I apply AI across the company's core
+                processes: sales and support agents that handle 25–30+ new leads a day,
+                product sync across Shopify, TikTok Shop and Mercado Libre from the ERP,
+                scraping and AI content pipelines for SEO, GEO and AEO, social content
+                and Meta / Google Ads automation, and the Python, Vue.js and React
+                dashboards that centralize it all. Before that, I built APIs and a
+                multi-tenant logistics SaaS on AWS.
               </p>
 
               {/* <Button label="Learn more" onClick={() => console.log('Button clicked')} />   */}
@@ -180,7 +181,7 @@ const AboutSection: React.FC = ({}) => {
                 showTooltip={true}
                 displayOverlayContent={true}
                 overlayContent={
-                  <p className="tilted-card-caption">AI sales agents · JINSA</p>
+                  <p className="tilted-card-caption">AI-driven operations · JINSA</p>
                 }
                 onClick={() =>
                   document.getElementById("jinsa")?.scrollIntoView({

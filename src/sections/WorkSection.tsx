@@ -42,7 +42,7 @@ const WorkSection: React.FC = () => {
         {/* Contenedor para el subtítulo */}
         <div className="mt-2 text-center">
             <SplitText
-                text={"AI & Automation Engineer"}
+                text={"AI Engineer · Software Engineer"}
                 // Tamaño de fuente responsivo
                 className="text-4xl md:text-5xl font-semibold"
                 delay={100}
@@ -57,9 +57,9 @@ const WorkSection: React.FC = () => {
         <div className="mt-6 text-white text-center w-100 md:w-full">
           {/* Usa 'max-w-*' para limitar el ancho en pantallas grandes y mejorar la legibilidad */}
           <p className="text-x md:text-2xl text-center max-w-3xl mx-auto">
-            I build AI agents that run real business operations: they answer
-            customers, quote and follow up on 25–30+ leads a day, connected to
-            ERP, CRM and WhatsApp.
+            I apply AI to a company's core operations: sales agents, multichannel
+            catalog sync, SEO/GEO/AEO pipelines, marketing automation and the
+            internal dashboards that tie it all together.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3 text-sm md:text-base">
             <a href="/cv/Javier-Martinez-CV-EN.pdf" target="_blank" rel="noopener"
