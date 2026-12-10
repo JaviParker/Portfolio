@@ -23,6 +23,7 @@ const ProjectsSection: React.FC = () => {
           skills={["Python", "Vue", "React", "n8n", "Claude", "OpenAI", "RAG", "MCP", "Shopify", "GraphQL", "Mercado Libre", "TikTok Shop", "Meta Ads", "Google Ads", "Supabase (pgvector)", "Docker", "Microsip ERP", "Kommo CRM"]}
           // videoUrl="/assets/Jinsa.mp4"
           youtubeUrl="https://youtu.be/g44lWFJ8WDY"
+          siteUrl="https://www.jinsa.com.mx"
           androidImageSrc="/assets/Jinsa.jpg"
           repoUrl="https://www.jinsa.com.mx"
           linkLabel="Visit live site"

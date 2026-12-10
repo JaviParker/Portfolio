@@ -13,6 +13,7 @@ interface ProjectDetailedProps {
   skills: string[];
   videoUrl?: string;
   youtubeUrl?: string;
+  siteUrl?: string;
   androidVideoSrc?: string;
   androidYoutubeUrl?: string;
   androidImageSrc?: string;
@@ -62,6 +63,7 @@ export default function ProjectDetailed({
   skills,
   videoUrl,
   youtubeUrl,
+  siteUrl,
   androidVideoSrc,
   androidYoutubeUrl,
   androidImageSrc,
@@ -119,7 +121,7 @@ export default function ProjectDetailed({
           
           <div className="w-full xl:w-[65%] flex-shrink-0 z-10 flex flex-col justify-center">
             {(videoUrl || youtubeUrl) && (
-              <Safari videoSrc={videoUrl} youtubeSrc={youtubeUrl} className="w-full" />
+              <Safari url={siteUrl} videoSrc={videoUrl} youtubeSrc={youtubeUrl} className="w-full" />
             )}
           </div>
           
