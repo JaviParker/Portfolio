@@ -22,7 +22,7 @@ const ProjectsSection: React.FC = () => {
           features={["Internal dashboards that centralize operations (Python, Vue.js, React)", "Multichannel product sync: Shopify, TikTok Shop, Mercado Libre", "Automatic stock, price and product data updates from the ERP", "Scraping + AI pipelines for SEO, GEO and AEO", "Content creation, social distribution and Meta / Google Ads automation", "RAG sales agents with MCP, evals and human hand-off"]}
           skills={["Python", "Vue", "React", "n8n", "Claude", "OpenAI", "RAG", "MCP", "Shopify", "GraphQL", "Mercado Libre", "TikTok Shop", "Meta Ads", "Google Ads", "Supabase (pgvector)", "Docker", "Microsip ERP", "Kommo CRM"]}
           // videoUrl="/assets/Jinsa.mp4"
-          youtubeUrl="https://youtu.be/2uukMW_uIQY"
+          youtubeUrl="https://youtu.be/g44lWFJ8WDY"
           androidImageSrc="/assets/Jinsa.jpg"
           repoUrl="https://www.jinsa.com.mx"
           linkLabel="Visit live site"
