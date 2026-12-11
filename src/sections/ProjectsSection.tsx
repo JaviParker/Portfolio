@@ -53,7 +53,8 @@ const ProjectsSection: React.FC = () => {
           features={["Vehicle records with search and updates", "Maintenance history", "Fuel usage reports", "REST API"]}
           skills={["Laravel", "Bootstrap CSS", "JavaScript", "MySQL"]}
           // videoUrl="/DIF1.mov"
-          youtubeUrl="https://youtu.be/jDsSJnvVCNg"
+          youtubeUrl="https://youtu.be/tAdN67hsO9A"
+          siteUrl="https://github.com/JaviParker/vehiculos-dif"
           androidImageSrc="/assets/DIF1_Mobile.png"
           repoUrl="https://github.com/JaviParker/vehiculos-dif"
         />
@@ -65,7 +66,8 @@ const ProjectsSection: React.FC = () => {
           features={["Synchronized timer between devices", "Map in real time", "Firebase", "Efficient design"]}
           skills={["React native", "Firebase", "JavaScript", "TypeScript"]}
           // videoUrl="assets/MilitApp.mp4"
-          youtubeUrl="https://youtu.be/4DtpHRueda8"
+          youtubeUrl="https://youtu.be/IEEauxzZerE"
+          siteUrl="https://github.com/JaviParker/MilitApp"
           androidVideoSrc="assets/MilitApp_vertical.mov"
           androidYoutubeUrl=""
           repoUrl="https://github.com/JaviParker/MilitApp"
