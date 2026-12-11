@@ -38,7 +38,8 @@ const ProjectsSection: React.FC = () => {
           skills={["Laravel", "Vue", "Quasar", "Ionic", "TypeScript", "Python", "MySQL", "Jest", "AWS"]}
           // Replace videoUrl with youtubeUrl to use YouTube iframe (e.g., "https://www.youtube.com/embed/YOUR_ID?autoplay=1&mute=1&loop=1")
           // videoUrl="/assets/Paez.mp4"
-          youtubeUrl="https://youtu.be/fRwqHXv7Q9k" 
+          youtubeUrl="https://youtu.be/J-e18WEF-MY"
+          siteUrl="https://github.com/JaviParker/RutasQ"
           androidVideoSrc="/assets/Paez_vertical.mp4"
           androidYoutubeUrl=""
           repoUrl="https://github.com/JaviParker/RutasQ"
